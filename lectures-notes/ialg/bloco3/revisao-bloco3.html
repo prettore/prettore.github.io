@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revisão do Bloco 3 — GAC124 Introdução aos Algoritmos</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/simple.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* O CSS compartilhado das aulas força flex em todas as seções; aqui o Reveal controla a navegação. */
+    body.slides-page .reveal:not(.overview) .slides > section:not(.present) { display: none !important; }
+    body.slides-page .reveal .slides > section.present { display: flex !important; }
+    @media (min-width: 1400px) {
+      body.slides-page .reveal section.wide-compact h2 { font-size: 1.18em !important; }
+      body.slides-page .reveal section.wide-compact p,
+      body.slides-page .reveal section.wide-compact li { font-size: .65em !important; }
+      body.slides-page .reveal section.wide-compact table { font-size: .58em !important; }
+    }
+    @media (max-width: 768px) {
+      body.slides-page .reveal section.compact-mobile h2 { font-size: 1.05em !important; margin-bottom: 10px !important; }
+      body.slides-page .reveal section.compact-mobile p,
+      body.slides-page .reveal section.compact-mobile li { line-height: 1.3 !important; }
+      body.slides-page .reveal section.compact-mobile .info-box,
+      body.slides-page .reveal section.compact-mobile .success-box { margin: 6px auto !important; padding: 8px 12px !important; }
+      body.slides-page .reveal section.compact-mobile .three-column,
+      body.slides-page .reveal section.compact-mobile .sequence-flow { margin: 6px auto !important; gap: 8px !important; }
+      body.slides-page .reveal section.compact-mobile .three-column > div,
+      body.slides-page .reveal section.compact-mobile .sequence-flow > div { padding: 8px !important; }
+      body.slides-page .reveal section.compact-mobile .three-column h3 { margin-bottom: 5px !important; }
+    }
+    .code-zoom-controls { position: fixed; left: 18px; bottom: 14px; z-index: 1000; display: flex; gap: 7px; align-items: center; }
+    .code-zoom-controls button { min-width: 48px; min-height: 42px; border: 2px solid #003366; border-radius: 6px; background: #fff; color: #003366; font: 700 21px/1 'Segoe UI', Arial, sans-serif; cursor: pointer; }
+    .code-zoom-controls button:hover, .code-zoom-controls button:focus-visible { background: #e7f3ff; outline: 3px solid #008B45; outline-offset: 2px; }
+    @media (max-width: 768px) { .code-zoom-controls { left: 10px; bottom: 10px; } .code-zoom-controls button { min-width: 42px; min-height: 38px; font-size: 18px; } }
+  </style>
+</head>
+<body class="slides-page">
+<div class="code-zoom-controls" role="group" aria-label="Ajustar tamanho dos códigos">
+  <button type="button" aria-label="Diminuir tamanho do código" title="Diminuir tamanho do código" onclick="adjustCodeZoom(-2)">A−</button>
+  <button type="button" aria-label="Aumentar tamanho do código" title="Aumentar tamanho do código" onclick="adjustCodeZoom(2)">A+</button>
+</div>
+<div class="reveal">
+<div class="slides">
+
+<section class="title-slide">
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h1>🎓 Revisão do Bloco 3</h1>
+  <div class="subtitle">Ordenação e arquivos binários</div>
+  <div class="author"><p><strong>Prof. Paulo Rettore</strong></p><p>Universidade Federal de Lavras</p><p>GAC124 — Introdução aos Algoritmos</p></div>
+</section>
+
+<section>
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>🧭 O caminho da revisão</h2>
+  <div class="three-column">
+    <div><h3>Aula 12</h3><p>Selection, Insertion e Shell Sort: comparar, deslocar e ordenar.</p></div>
+    <div><h3>Aula 13</h3><p>Arquivos binários e tipados: gravar, ler e acessar registros.</p></div>
+    <div><h3>Aula 14</h3><p>QuickSort e MergeSort: dividir o problema usando recursão.</p></div>
+  </div>
+  <div class="info-box"><p>Ao final, vamos montar um pequeno programa que grava produtos em arquivo binário, lê os registros e os ordena pelo preço.</p></div>
+</section>
+
+<section>
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>🎯 Por que ordenar?</h2>
+  <p>Ordenar é reorganizar dados segundo um critério, como preço crescente ou nome em ordem alfabética.</p>
+  <div class="three-column">
+    <div><h3>Comparar</h3><p>Identifique quais valores estão fora da ordem desejada.</p></div>
+    <div><h3>Reorganizar</h3><p>Troque registros ou desloque valores para corrigir a ordem.</p></div>
+    <div><h3>Facilitar</h3><p>Uma lista ordenada fica mais fácil de ler e pode permitir uma busca binária.</p></div>
+  </div>
+  <div class="success-box"><p>Em todo algoritmo, confira os limites dos laços e escolha se deve mover o valor ou o registro completo.</p></div>
+</section>
+
+<section>
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>🔎 Selection Sort: selecionar o menor</h2>
+  <p>Em cada passagem, encontre o menor valor da parte ainda não ordenada e coloque-o na próxima posição.</p>
+  <pre class="code-box"><code>for (int i = 0; i &lt; n - 1; i++) {
+    int menor = i;
+    for (int j = i + 1; j &lt; n; j++) {
+        if (v[j] &lt; v[menor])
+            menor = j;
+    }
+    std::swap(v[i], v[menor]);
+}</code></pre>
+  <div class="two-column"><div><h3><code>i</code></h3><p>Marca a posição que será fixada nesta passagem.</p></div><div><h3><code>menor</code></h3><p>Guarda o índice do menor valor encontrado desde <code>i</code>.</p></div></div>
+</section>
+
+<section>
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>🧾 Selection Sort: teste de mesa</h2>
+  <p>Ordene <code>{7, 3, 5, 1, 4}</code>. Cada passagem fixa um elemento à esquerda.</p>
+  <table>
+    <tr><th>Passagem</th><th>Menor encontrado</th><th>Vetor depois da troca</th></tr>
+    <tr><td><code>i = 0</code></td><td>1 (índice 3)</td><td>{1, 3, 5, 7, 4}</td></tr>
+    <tr><td><code>i = 1</code></td><td>3 (já está na posição)</td><td>{1, 3, 5, 7, 4}</td></tr>
+    <tr><td><code>i = 2</code></td><td>4 (índice 4)</td><td>{1, 3, 4, 7, 5}</td></tr>
+    <tr><td><code>i = 3</code></td><td>5 (índice 4)</td><td>{1, 3, 4, 5, 7}</td></tr>
+  </table>
+  <div class="info-box"><p>Com registros, compare o campo escolhido, mas troque os registros inteiros para manter os dados associados.</p></div>
+</section>
+
+<section>
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>🃏 Insertion Sort: inserir a chave</h2>
+  <p>A parte à esquerda já está ordenada. Pegamos uma nova chave e abrimos espaço para inseri-la na posição correta.</p>
+  <pre class="code-box"><code>for (int i = 1; i &lt; n; i++) {
+    int chave = v[i];
+    int j = i - 1;
+    while (j &gt;= 0 &amp;&amp; v[j] &gt; chave) {
+        v[j + 1] = v[j];
+        j--;
+    }
+    v[j + 1] = chave;
+}</code></pre>
+  <div class="step-list"><ul><li><code>chave</code> guarda o valor que será inserido.</li><li>Valores maiores se deslocam uma posição para a direita.</li><li>O laço para quando encontra um valor menor ou chega ao início.</li></ul></div>
+</section>
+
+<section>
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>🧾 Insertion Sort: acompanhar a chave</h2>
+  <p>Com o vetor <code>{7, 3, 5, 1, 4}</code>, veja como cresce a parte ordenada.</p>
+  <table>
+    <tr><th>Chave</th><th>Movimentos</th><th>Vetor após inserir</th></tr>
+    <tr><td>3</td><td>Desloca 7</td><td>{3, 7, 5, 1, 4}</td></tr>
+    <tr><td>5</td><td>Desloca 7</td><td>{3, 5, 7, 1, 4}</td></tr>
+    <tr><td>1</td><td>Desloca 7, 5 e 3</td><td>{1, 3, 5, 7, 4}</td></tr>
+    <tr><td>4</td><td>Desloca 7 e 5</td><td>{1, 3, 4, 5, 7}</td></tr>
+  </table>
+  <div class="success-box"><p>Ao terminar cada passagem, a parte ordenada aumentou em um elemento.</p></div>
+</section>
+
+<section>
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>🐚 Shell Sort: ordenar com intervalos</h2>
+  <p>O Shell Sort aplica deslocamentos parecidos com o Insertion Sort, mas começa comparando elementos separados por um <code>gap</code>.</p>
+  <pre class="code-box"><code>for (int gap = n / 2; gap &gt; 0; gap /= 2) {
+    for (int i = gap; i &lt; n; i++) {
+        int chave = v[i];
+        int j = i;
+        while (j &gt;= gap &amp;&amp; v[j - gap] &gt; chave) {
+            v[j] = v[j - gap];
+            j -= gap;
+        }
+        v[j] = chave;
+    }
+}</code></pre>
+  <div class="three-column"><div><h3><code>gap</code> grande</h3><p>Move elementos distantes.</p></div><div><h3><code>gap</code> menor</h3><p>Refina a ordem.</p></div><div><h3><code>gap = 1</code></h3><p>Faz a última passagem como Insertion Sort.</p></div></div>
+</section>
+
+<section>
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>🐚 Shell Sort: um exemplo de gaps</h2>
+  <p>Para <code>{8, 3, 6, 2, 7}</code>, começamos com <code>gap = 2</code> e depois usamos <code>gap = 1</code>.</p>
+  <div class="two-column">
+    <div><h3>Passagem com <code>gap = 2</code></h3><p>6 desloca 8: <code>{6, 3, 8, 2, 7}</code>.</p><p>2 desloca 3: <code>{6, 2, 8, 3, 7}</code>.</p><p>7 desloca 8: <code>{6, 2, 7, 3, 8}</code>.</p></div>
+    <div><h3>Passagem com <code>gap = 1</code></h3><p>2 desloca 6: <code>{2, 6, 7, 3, 8}</code>.</p><p>3 desloca 7 e 6: <code>{2, 3, 6, 7, 8}</code>.</p><p>Vetor ordenado: <code>{2, 3, 6, 7, 8}</code>.</p></div>
+  </div>
+  <div class="info-box"><p>O <code>gap</code> define quais posições o laço compara. A escolha da sequência de gaps influencia o desempenho.</p></div>
+</section>
+
+<section>
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>⚖️ Qual método básico usar?</h2>
+  <table>
+    <tr><th>Método</th><th>O que acompanha</th><th>Ideia-chave</th></tr>
+    <tr><td>Selection</td><td>Índice do menor</td><td>Fixar uma posição por passagem.</td></tr>
+    <tr><td>Insertion</td><td>Chave e deslocamentos</td><td>Inserir na parte já ordenada.</td></tr>
+    <tr><td>Shell</td><td>Chave e intervalo</td><td>Fazer inserções com gaps decrescentes.</td></tr>
+  </table>
+  <div class="warning-box"><p>Bubble Sort é conhecido, mas não faz parte dos métodos definidos para esta aula. Pratique Selection, Insertion e Shell Sort.</p></div>
+</section>
+
+<section>
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>💾 Aula 13 — dados que permanecem</h2>
+  <p>Variáveis existem durante a execução do programa. Um arquivo permite guardar dados para ler depois que o programa termina.</p>
+  <div class="three-column"><div><h3>Entrada</h3><p>Ler dados que já foram gravados.</p></div><div><h3>Saída</h3><p>Gravar dados em um arquivo.</p></div><div><h3>Binário</h3><p>Trabalhar diretamente com bytes e registros de formato conhecido.</p></div></div>
+  <div class="info-box"><p>Um arquivo binário não foi feito para ser aberto e entendido como texto simples no editor.</p></div>
+</section>
+
+<section>
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>✍️ Gravar um registro binário</h2>
+  <p><code>write()</code> grava uma sequência de bytes. Informe o endereço dos dados e o tamanho do registro.</p>
+  <pre class="code-box"><code>struct Produto {
+    int codigo;
+    double preco;
+};
+
+Produto p{101, 29.90};
+ofstream saida("produto.dat", ios::binary);
+if (saida) {
+    saida.write(reinterpret_cast&lt;const char*&gt;(&amp;p),
+                sizeof(Produto));
+}
+saida.close();</code></pre>
+  <div class="success-box"><p>Verifique se o arquivo abriu antes de gravar. <code>sizeof(Produto)</code> indica a quantidade de bytes deste registro.</p></div>
+</section>
+
+<section>
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>📥 Ler vários registros</h2>
+  <p><code>read()</code> tenta ler a quantidade de bytes indicada. O laço continua enquanto um registro completo for obtido.</p>
+  <pre class="code-box"><code>Produto p;
+ifstream entrada("produto.dat", ios::binary);
+if (!entrada) {
+    cerr &lt;&lt; "Falha ao abrir o arquivo\n";
+    return 1;
+}
+
+while (entrada.read(reinterpret_cast&lt;char*&gt;(&amp;p),
+                    sizeof(Produto))) {
+    cout &lt;&lt; p.codigo &lt;&lt; " - " &lt;&lt; p.preco &lt;&lt; '\n';
+}</code></pre>
+  <div class="info-box"><p>O teste de <code>read()</code> evita tratar uma leitura incompleta como se fosse um registro válido.</p></div>
+</section>
+
+<section>
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>🧭 Acessar um registro por posição</h2>
+  <p>Com registros de tamanho fixo, é possível mover a posição do arquivo e ler um item específico.</p>
+  <pre class="code-box"><code>long posicao = 2; // terceiro registro: índices começam em 0
+entrada.seekg(posicao * sizeof(Produto), ios::beg);
+
+Produto p;
+if (entrada.read(reinterpret_cast&lt;char*&gt;(&amp;p),
+                 sizeof(Produto))) {
+    cout &lt;&lt; p.codigo &lt;&lt; " - " &lt;&lt; p.preco;
+}</code></pre>
+  <div class="two-column"><div><h3><code>seekg()</code></h3><p>Move a posição de leitura.</p></div><div><h3><code>seekp()</code></h3><p>Move a posição de escrita.</p></div></div>
+</section>
+
+<section>
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>🛡️ Cuidados com arquivos binários</h2>
+  <ul class="step-list">
+    <li>Use <code>#include &lt;fstream&gt;</code> e abra com os modos corretos, como <code>ios::binary</code>.</li>
+    <li>Confirme a abertura e verifique se a leitura ou gravação ocorreu.</li>
+    <li>Gravar os bytes de um <code>struct</code> funciona para registros simples no mesmo formato.</li>
+    <li>Não grave um <code>string</code> ou ponteiro esperando que o conteúdo apontado seja salvo junto.</li>
+    <li>Os bytes dependem dos tipos e do formato usados pelo programa; não presuma compatibilidade entre formatos diferentes.</li>
+  </ul>
+  <div class="warning-box"><p>Para textos ou arquivos usados por sistemas diferentes, serialize os campos de maneira explícita.</p></div>
+</section>
+
+<section>
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>⚡ Aula 14 — QuickSort: particionar</h2>
+  <p>Escolha um pivô. A partição coloca os valores menores ou iguais à sua esquerda e os maiores à direita.</p>
+  <div class="sequence-flow"><div><h3>Antes</h3><p><code>{7, 2, 9, 4, 6}</code></p></div><div><h3>Pivô</h3><p>Último valor: <code>6</code></p></div><div><h3>Depois</h3><p><code>{2, 4, 6, 7, 9}</code></p></div></div>
+  <div class="info-box"><p>Depois da partição, o pivô está em sua posição definitiva. Ainda falta ordenar os dois trechos ao redor dele.</p></div>
+</section>
+
+<section>
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>🔁 Estrutura recursiva do QuickSort</h2>
+  <pre class="code-box"><code>void quicksort(int v[], int inicio, int fim) {
+    if (inicio &gt;= fim) return;
+
+    int pivo = particiona(v, inicio, fim);
+    quicksort(v, inicio, pivo - 1);
+    quicksort(v, pivo + 1, fim);
+}</code></pre>
+  <div class="two-column"><div><h3>Caso-base</h3><p>Trecho com zero ou um elemento: não precisa ordenar.</p></div><div><h3>Passo recursivo</h3><p>Ordenar os trechos antes e depois do índice do pivô.</p></div></div>
+  <div class="success-box"><p><code>pivo</code> aqui é o índice que <code>particiona()</code> devolve.</p></div>
+</section>
+
+<section>
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>🧭 Particionamento de Lomuto</h2>
+  <p>O último valor é o pivô. <code>j</code> percorre o trecho; <code>i</code> indica onde inserir o próximo valor menor ou igual ao pivô.</p>
+  <pre class="code-box"><code>int particiona(int v[], int ini, int fim) {
+    int pivo = v[fim];
+    int i = ini;
+    for (int j = ini; j &lt; fim; j++) {
+        if (v[j] &lt;= pivo) {
+            swap(v[i], v[j]);
+            i++;
+        }
+    }
+    swap(v[i], v[fim]);
+    return i;
+}</code></pre>
+  <div class="info-box"><p>Depois da troca final, a função devolve a posição onde o pivô ficou.</p></div>
+</section>
+
+<section class="wide-compact">
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>🧾 QuickSort: acompanhar <code>i</code> e <code>j</code></h2>
+  <p>Vetor <code>{7, 2, 9, 4, 6}</code>; pivô = <code>6</code>; inicialmente <code>i = 0</code>.</p>
+  <table>
+    <tr><th>Passo</th><th>Ação</th><th>Vetor</th><th><code>i</code></th></tr>
+    <tr><td><code>j = 0</code></td><td>7 &gt; 6: não troca.</td><td>{7, 2, 9, 4, 6}</td><td>0</td></tr>
+    <tr><td><code>j = 1</code></td><td>2 ≤ 6: troca posições 0 e 1.</td><td>{2, 7, 9, 4, 6}</td><td>1</td></tr>
+    <tr><td><code>j = 2</code></td><td>9 &gt; 6: não troca.</td><td>{2, 7, 9, 4, 6}</td><td>1</td></tr>
+    <tr><td><code>j = 3</code></td><td>4 ≤ 6: troca posições 1 e 3.</td><td>{2, 4, 9, 7, 6}</td><td>2</td></tr>
+    <tr><td>Fim</td><td>Troca posições 2 e 4; pivô volta como índice 2.</td><td>{2, 4, 6, 7, 9}</td><td>—</td></tr>
+  </table>
+  <div class="success-box"><p>Agora QuickSort trabalha nos trechos <code>0..1</code> e <code>3..4</code>, sem incluir novamente o pivô.</p></div>
+</section>
+
+<section>
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>🧩 MergeSort: dividir e intercalar</h2>
+  <p>MergeSort divide o vetor até cada parte ter um elemento. Na volta, intercala partes já ordenadas.</p>
+  <pre class="code-box"><code>void mergesort(int v[], int inicio, int fim) {
+    if (inicio &gt;= fim) return;
+    int meio = (inicio + fim) / 2;
+    mergesort(v, inicio, meio);
+    mergesort(v, meio + 1, fim);
+    intercala(v, inicio, meio, fim);
+}</code></pre>
+  <div class="step-list"><ul><li>Dividir a região atual em duas metades.</li><li>Ordenar cada metade recursivamente.</li><li>Intercalar os valores em um vetor auxiliar e copiar o trecho de volta.</li></ul></div>
+</section>
+
+<section class="compact-mobile">
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>🔀 MergeSort: exemplo de intercalação</h2>
+  <p>As duas metades já estão ordenadas: <code>{1, 7, 9}</code> e <code>{2, 4, 10}</code>.</p>
+  <div class="sequence-flow"><div><h3>Comparar</h3><p>1 × 2 → copiar 1</p><p>7 × 2 → copiar 2</p><p>7 × 4 → copiar 4</p></div><div><h3>Continuar</h3><p>7 × 10 → copiar 7</p><p>9 × 10 → copiar 9</p></div><div><h3>Completar</h3><p>Copiar a sobra: 10</p><p>Resultado: <code>{1, 2, 4, 7, 9, 10}</code></p></div></div>
+  <div class="info-box"><p>Quando um trecho acaba, copie a sobra do outro. Ela já está ordenada.</p></div>
+</section>
+
+<section>
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>⚖️ QuickSort e MergeSort</h2>
+  <table>
+    <tr><th>Aspecto</th><th>QuickSort</th><th>MergeSort</th></tr>
+    <tr><td>Estratégia</td><td>Particionar ao redor de um pivô.</td><td>Dividir e intercalar trechos ordenados.</td></tr>
+    <tr><td>Memória auxiliar</td><td>Geralmente menor.</td><td>Normalmente usa vetor auxiliar.</td></tr>
+    <tr><td>Caso médio</td><td><code>O(n log n)</code></td><td><code>O(n log n)</code></td></tr>
+    <tr><td>Pior caso</td><td><code>O(n²)</code></td><td><code>O(n log n)</code></td></tr>
+  </table>
+  <div class="warning-box"><p>Complexidade descreve como o custo cresce. A escolha também depende dos dados e da memória disponível.</p></div>
+</section>
+
+<section class="compact-mobile wide-compact">
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>🧩 Desafio integrador: produtos em arquivo</h2>
+  <div class="info-box"><p>Temos três produtos. Grave seus registros em arquivo binário, leia-os de volta e mostre-os em ordem crescente de preço.</p></div>
+  <div class="three-column"><div><h3>Aula 12</h3><p>Use Selection Sort para ordenar pelo preço.</p></div><div><h3>Aula 13</h3><p>Use <code>write()</code> e <code>read()</code> no arquivo binário.</p></div><div><h3>Aula 14</h3><p>Compare a estratégia com QuickSort e MergeSort.</p></div></div>
+  <div class="success-box"><p>Os próximos passos formam um programa curto. Acrescente cada fragmento dentro de <code>main()</code> e feche a função ao final.</p></div>
+</section>
+
+<section class="scrollable">
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>🧩 Código — Passo 1: registros e dados</h2>
+  <p>Comece o arquivo com as bibliotecas, defina <code>Produto</code> e inicie a função <code>main()</code>.</p>
+  <pre class="code-box"><code>#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+struct Produto {
+    int codigo;
+    double preco;
+};
+
+int main() {
+    Produto produtos[3] = {
+        {101, 29.90}, {102, 12.50}, {103, 45.00}
+    };
+    const int total = 3;
+    // Continue com os próximos passos dentro de main().</code></pre>
+  <div class="info-box"><p>O registro guarda apenas tipos simples, adequados para este exemplo de gravação binária direta.</p></div>
+</section>
+
+<section class="scrollable">
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>💾 Código — Passo 2: gravar os produtos</h2>
+  <p>Logo depois de definir <code>total</code>, abra o arquivo e grave cada registro.</p>
+  <pre class="code-box"><code>ofstream saida("produtos.dat", ios::binary);
+if (!saida) {
+    cerr &lt;&lt; "Falha ao abrir para gravacao\n";
+    return 1;
+}
+for (int i = 0; i &lt; total; i++) {
+    saida.write(
+        reinterpret_cast&lt;const char*&gt;(&amp;produtos[i]),
+        sizeof(Produto)
+    );
+}
+saida.close();</code></pre>
+  <div class="success-box"><p>O arquivo recebe os três registros. Confira o estado do fluxo se quiser tratar falhas de gravação.</p></div>
+</section>
+
+<section class="scrollable">
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>📥 Código — Passo 3: ler os registros</h2>
+  <p>Depois de gravar, leia os registros em outro vetor. A capacidade continua limitada a três itens.</p>
+  <pre class="code-box"><code>Produto lidos[3];
+int quantidade = 0;
+ifstream entrada("produtos.dat", ios::binary);
+if (!entrada) {
+    cerr &lt;&lt; "Falha ao abrir para leitura\n";
+    return 1;
+}
+while (quantidade &lt; 3 &amp;&amp;
+       entrada.read(reinterpret_cast&lt;char*&gt;(&amp;lidos[quantidade]),
+                    sizeof(Produto))) {
+    quantidade++;
+}
+entrada.close();
+if (quantidade != total) {
+    cerr &lt;&lt; "Quantidade de registros inesperada\n";
+    return 1;
+}</code></pre>
+  <div class="info-box"><p>O laço só conta uma leitura completa. A verificação final impede ordenar um vetor parcialmente preenchido.</p></div>
+</section>
+
+<section class="scrollable">
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>↕️ Código — Passo 4: ordenar e exibir</h2>
+  <p>Complete <code>main()</code>. Selection Sort procura o menor preço e troca os registros completos.</p>
+  <pre class="code-box"><code>for (int i = 0; i &lt; quantidade - 1; i++) {
+    int menor = i;
+    for (int j = i + 1; j &lt; quantidade; j++)
+        if (lidos[j].preco &lt; lidos[menor].preco)
+            menor = j;
+    swap(lidos[i], lidos[menor]);
+}
+for (int i = 0; i &lt; quantidade; i++)
+    cout &lt;&lt; lidos[i].codigo &lt;&lt; " - R$ "
+         &lt;&lt; lidos[i].preco &lt;&lt; '\n';
+return 0;
+}</code></pre>
+  <div class="warning-box"><p>O tipo <code>Produto</code> foi declarado antes de <code>main()</code>. <code>&lt;utility&gt;</code> disponibiliza <code>std::swap</code>.</p></div>
+</section>
+
+<section class="wide-compact">
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>🧪 Teste do desafio integrador</h2>
+  <p>Os dados de entrada começam nesta ordem:</p>
+  <table><tr><th>Código</th><th>Preço</th></tr><tr><td>101</td><td>R$ 29,90</td></tr><tr><td>102</td><td>R$ 12,50</td></tr><tr><td>103</td><td>R$ 45,00</td></tr></table>
+  <p>Depois da leitura e ordenação, a saída esperada é:</p>
+  <div class="success-box"><p><code>102 - R$ 12,50</code><br><code>101 - R$ 29,90</code><br><code>103 - R$ 45,00</code></p></div>
+  <div class="info-box"><p>O arquivo guarda os dados; o algoritmo altera a ordem em memória para exibição.</p></div>
+</section>
+
+<section class="scrollable">
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>✅ Checklist da revisão</h2>
+  <ul class="step-list">
+    <li>Selection escolhe o menor; Insertion desloca valores para inserir uma chave; Shell reduz os gaps até 1.</li>
+    <li>Na partição Lomuto, <code>j</code> percorre o trecho e <code>i</code> indica onde inserir valores ≤ pivô.</li>
+    <li>QuickSort ordena as partes ao redor do pivô; MergeSort divide e intercala.</li>
+    <li>Em arquivos binários, abra no modo correto e verifique abertura e leitura.</li>
+    <li>Não grave diretamente um <code>string</code> ou ponteiro esperando salvar o conteúdo apontado.</li>
+  </ul>
+  <div class="warning-box"><p>Teste vetores vazios, com um item, repetidos, ordenados e em ordem inversa. Verifique também os dados após gravar e ler o arquivo.</p></div>
+</section>
+
+<section class="references-slide">
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <h2>📚 Referências e materiais</h2>
+  <ul class="step-list">
+    <li><a href="aula12.html" target="_blank" rel="noopener">Aula 12 — Ordenação: métodos básicos</a></li>
+    <li><a href="aula13.html" target="_blank" rel="noopener">Aula 13 — Arquivos binários e tipados</a></li>
+    <li><a href="aula14.html" target="_blank" rel="noopener">Aula 14 — Ordenação: métodos avançados</a></li>
+    <li><a href="https://en.cppreference.com/w/cpp/header/algorithm" target="_blank" rel="noopener">cppreference — biblioteca <code>&lt;algorithm&gt;</code></a></li>
+    <li><a href="https://www.cs.usfca.edu/~galles/visualization/ComparisonSort.html" target="_blank" rel="noopener">Visualização interativa de algoritmos de ordenação</a></li>
+  </ul>
+  <div class="info-box"><p>As aulas completas, o Campus Virtual e o DREDD continuam sendo as fontes principais da disciplina.</p></div>
+</section>
+
+<section class="next-slide">
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="UFLA"></div>
+  <p class="next-label">REVISÃO CONCLUÍDA</p>
+  <h1>🎯 Agora é praticar!</h1>
+  <div class="subtitle">Explique cada comparação, cada leitura e cada troca.</div>
+  <div class="author"><p>Prof. Paulo Rettore</p><p>GAC124 — Introdução aos Algoritmos</p></div>
+</section>
+
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.js"></script>
+<script>
+Reveal.initialize({
+  hash: true,
+  slideNumber: true,
+  transition: 'slide',
+  controls: true,
+  progress: true,
+  width: 1024,
+  height: 768,
+  margin: 0.1,
+  minScale: 0.2,
+  maxScale: 1.0,
+  center: false
+});
+let codeZoom = 16;
+function adjustCodeZoom(delta) {
+  codeZoom = Math.max(12, Math.min(30, codeZoom + delta));
+  document.querySelectorAll('.reveal pre.code-box').forEach(function (block) {
+    block.style.setProperty('font-size', codeZoom + 'px', 'important');
+  });
+  Reveal.layout();
+}
+</script>
+</body>
+</html>
