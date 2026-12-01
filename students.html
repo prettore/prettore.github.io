@@ -1,12 +1,13 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Students - Prof. Dr. Paulo Rettore</title>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Students - Prof. Dr. Paulo Rettore</title>
+<link href="css/style.css" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
         .stats-container {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -100,91 +101,90 @@
     </style>
 </head>
 <body data-page="students.html">
-    <!-- Header -->
-    <header>
-        <div class="container header-content">
-            <div class="logo">
-                <a href="index.html">Prof. Dr. Paulo Rettore</a>
-            </div>
-            <nav>
-                <ul class="nav-menu">
-                    <li class="home"><a href="index.html">Home</a></li>
-                    <li class="about"><a href="about-me.html">About Me</a></li>
-                    <li class="research"><a href="research.html">Research</a></li>
-                    <li class="lectures"><a href="lectures.html">Lectures</a></li>
-                    <li class="students"><a href="students.html" class="active">Students</a></li>
-                    <li class="publications"><a href="publications.html">Publications</a></li>
-                </ul>
-            </nav>
-        <div class="language-switcher">
-            <label for="language-select">Language</label>
-            <select id="language-select" aria-label="Choose language">
-                <option value="en">English</option>
-                <option value="pt-BR">Português</option>
-            </select>
-        </div>
-        </div>
-    </header>
-
-    <!-- Students Section -->
-    <section class="students-section">
-        <div class="container">
-            <div class="section-title">
-                <h2>Student Advising Overview</h2>
-            </div>
-
-            <!-- Statistics Container -->
-            <div class="stats-container">
-                <div class="chart-wrapper">
-                    <canvas id="statusChart"></canvas>
-                </div>
-                <div class="stats-summary">
-                    <h3>Summary Statistics</h3>
-                    <div class="stat-item">
-                        <span class="stat-label">Current Students:</span>
-                        <span class="stat-value" id="currentTotal">0</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label">Concluded Students:</span>
-                        <span class="stat-value" id="concludedTotal">0</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label">Total Students:</span>
-                        <span class="stat-value" id="grandTotal">0</span>
-                    </div>
-                    <div style="margin-top: 15px; padding-top: 15px; border-top: 2px solid #ddd;">
-                        <div class="stat-item">
-                            <span class="stat-label">Current PhD:</span>
-                            <span class="stat-value" id="currentPhd">0</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-label">Current Master's:</span>
-                            <span class="stat-value" id="currentMasters">0</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-label">Current Bachelor's:</span>
-                            <span class="stat-value" id="currentBachelor">0</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <script>
+<!-- Header -->
+<header>
+<div class="container header-content">
+<div class="logo">
+<a href="index.html">Prof. Dr. Paulo Rettore</a>
+</div>
+<nav>
+<ul class="nav-menu">
+<li class="home"><a href="index.html">Home</a></li>
+<li class="about"><a href="about-me.html">About Me</a></li>
+<li class="research"><a href="research.html">Research</a></li>
+<li class="lectures"><a href="lectures.html">Lectures</a></li>
+<li class="students"><a class="active" href="students.html">Students</a></li>
+<li class="publications"><a href="publications.html">Publications</a></li>
+</ul>
+</nav>
+<div class="language-switcher">
+<label for="language-select">Language</label>
+<select aria-label="Choose language" id="language-select">
+<option value="en">English</option>
+<option value="pt-BR">Português</option>
+</select>
+</div>
+</div>
+</header>
+<!-- Students Section -->
+<section class="students-section">
+<div class="container">
+<div class="section-title">
+<h2>Student Advising Overview</h2>
+</div>
+<!-- Statistics Container -->
+<div class="stats-container">
+<div class="chart-wrapper">
+<canvas id="statusChart"></canvas>
+</div>
+<div class="stats-summary">
+<h3>Summary Statistics</h3>
+<div class="stat-item">
+<span class="stat-label">Current Students:</span>
+<span class="stat-value" id="currentTotal">16</span>
+</div>
+<div class="stat-item">
+<span class="stat-label">Concluded Students:</span>
+<span class="stat-value" id="concludedTotal">40</span>
+</div>
+<div class="stat-item">
+<span class="stat-label">Total Students:</span>
+<span class="stat-value" id="grandTotal">56</span>
+</div>
+<div style="margin-top: 15px; padding-top: 15px; border-top: 2px solid #ddd;">
+<div class="stat-item">
+<span class="stat-label">Current PhD:</span>
+<span class="stat-value" id="currentPhd">1</span>
+</div>
+<div class="stat-item">
+<span class="stat-label">Current Master's:</span>
+<span class="stat-value" id="currentMasters">7</span>
+</div>
+<div class="stat-item">
+<span class="stat-label">Current Bachelor's:</span>
+<span class="stat-value" id="currentBachelor">8</span>
+</div>
+</div>
+</div>
+</div>
+<script>
                 // Data for current and concluded students
                 const currentStudents = {
-                    phd: 02,
-                    masters: 04,
-                    bachelor: 02
+                    phd: 1,
+                    masters: 7,
+                    bachelor: 8,
+                    other: 0
                 };
                 
                 const concludedStudents = {
-                    phd: 00,
+                    phd: 0,
                     masters: 10,
-                    bachelor: 09
+                    bachelor: 7,
+                    other: 23
                 };
                 
-                const currentTotal = currentStudents.phd + currentStudents.masters + currentStudents.bachelor;
-                const concludedTotal = concludedStudents.phd + concludedStudents.masters + concludedStudents.bachelor;
+                const currentTotal = currentStudents.phd + currentStudents.masters + currentStudents.bachelor + currentStudents.other;
+                const concludedTotal = concludedStudents.phd + concludedStudents.masters + concludedStudents.bachelor + concludedStudents.other;
                 const grandTotal = currentTotal + concludedTotal;
                 
                 // Update summary statistics
@@ -229,281 +229,50 @@
                     }
                 });
             </script>
-
-            <!-- Current Advising Section -->
-            <div class="advising-section current">
-                <h3>Current Advising</h3>
-
-                <div class="degree-subsection">
-                    <h4>PhD Students</h4>
-                    <div class="student-count">02 students</div>
-                    <div class="students-categories">
-                        <div class="student-card">
-                            <h4>Edgar S. Oliveira</h4>
-                            <p>Realistic Tactical Mobility: Characterization, Modeling and Applications. 2025-Current. Thesis. (ICMC-USP, Brazil).</p>
-                            <a href="#" class="download-link">download</a>
-                        </div>
-                    </div>
-                    <div class="students-categories">
-                        <div class="student-card">
-                            <h4>Luis Henrique Cantelli Reis</h4>
-                            <p>Otimização Multiobjetivo de Localização e Roteamento em Redes Ad Hoc para Extensões 5G URLLC via Aprendizado por Reforço. 2025-Current. Thesis. (DCC-UFMG, Brazil).</p>
-                            <a href="#" class="download-link">download</a>
-                        </div>
-                    </div>
-                    
-                </div>
-
-               <div class="degree-subsection">
-                    <h4>Master's Students</h4>
-                    <div class="student-count">04 students</div>
-                    <div class="students-categories">
-
-                        <!--
-                        <div class="student-card">
-                            <h4>Johannes Kretz</h4>
-                            <p>Exploring the robustness of tactical networks against generative AI security threats. 2025-Current. Thesis. (Uni-Bonn, Germany).</p>
-                            <a href="#" class="download-link">download</a>
-                        </div>
-
-                        <div class="student-card">
-                            <h4>Michelle Stivala</h4>
-                            <p>Federated Learning to improve security in tactical networks. 2026-Current. (Uni-Bonn, Germany).</p>
-                            <a href="#" class="download-link">download</a>
-                        </div>
-                
-                        <div class="student-card">
-                            <h4>Ali Rezaee</h4>
-                            <p>Using ML to support network traffic classification. 2026-Current. (Uni-Bonn, Germany).</p>
-                            <a href="#" class="download-link">download</a>
-                        </div>
-                
-                        <div class="student-card">
-                            <h4>Polina Piskareva</h4>
-                            <p>Using ML to support network traffic classification. 2026-Current. (Uni-Bonn, Germany).</p>
-                            <a href="#" class="download-link">download</a>
-                        </div>
-                
-                        <div class="student-card">
-                            <h4>Rabie Alawad</h4>
-                            <p>Using generative AI tools to support network diagnosis. 2026-Current. (Uni-Bonn, Germany).</p>
-                            <a href="#" class="download-link">download</a>
-                        </div>
-                
-                        <div class="student-card">
-                            <h4>Lennart Kaulen</h4>
-                            <p>Using generative AI tools to support network diagnosis. 2026-Current. (Uni-Bonn, Germany).</p>
-                            <a href="#" class="download-link">download</a>
-                        </div>
-
-                                        
-                        <div class="student-card">
-                            <h4>Pascal Weidenhammer</h4>
-                            <p>Using generative AI tools to support the network security diagnosis. 2026-Current. (Uni-Bonn, Germany).</p>
-                            <a href="#" class="download-link">download</a>
-                        </div>
-                        -->
-                        <div class="student-card">
-                            <h4>Vijay Anantharaman</h4>
-                            <p>Using generative AI tools to support the network security diagnosis. 2026-Current. (Uni-Bonn, Germany).</p>
-                            <a href="#" class="download-link">download</a>
-                        </div>
-                        
-                        <div class="student-card">
-                            <h4>Suleiman Odeh</h4>
-                            <p>Simulating cyber attacks and countermeasures using Cyber Operations Research Gym (CybORG). 2025-Current. Thesis. (Uni-Bonn, Germany).</p>
-                            <a href="#" class="download-link">download</a>
-                        </div>
-                        
-                        <div class="student-card">
-                            <h4>Sebastian Burfeid</h4>
-                            <p>A multi-agent system to generate and test network systems. 2025-Current. Thesis. (Uni-Bonn, Germany).</p>
-                            <a href="#" class="download-link">download</a>
-                        </div>
-                               
-                        <div class="student-card">
-                            <h4>Leon Luca Lausberg</h4>
-                            <p>Exploring Abstract Relationships of IoT Devices to Build Resilient Systems. 2025-Current. Thesis. (Uni-Bonn, Germany).</p>
-                            <a href="#" class="download-link">download</a>
-                        </div>
-
-                
-                    </div>
-                </div>
-
-                <div class="degree-subsection">
-                    <h4>Bachelor's Students</h4>
-                    <div class="student-count">02 students</div>
-                    <div class="students-categories">
-
-                        <div class="student-card">
-                            <h4>Augusto Cremasco Franco Dias</h4>
-                            <p>Em definição. 2026-Current (IC – Undergraduate Research, DAC-UFLA).</p>
-                            <a href="#" class="download-link">download</a>
-                        </div>
-                        <div class="student-card">
-                            <h4>Maria Eduarda da Silva Pereira</h4>
-                            <p>Em definição. 2026-Current (IC – Undergraduate Research, DAC-UFLA).</p>
-                            <a href="#" class="download-link">download</a>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-
-            <!-- Concluded Advising Section -->
-            <div class="advising-section concluded">
-                <h3>Concluded Advising</h3>
-
-                <div class="degree-subsection">
-                    <h4>Master's Students</h4>
-                    <div class="student-count">10 students</div>
-                    <div class="students-categories">
-
-                        <div class="student-card">
-                            <h4>Shruthi Devaraj</h4>
-                            <p>AI-Based Hybrid System for Train Scheduling Conflict Resolution. 2025-Current. Thesis. (Uni-Bonn, Germany).</p>
-                            <a href="data/thesis/Thesis_Shruthi.pdf" class="download-link">download</a>
-                        </div> 
-                        
-                        <div class="student-card">
-                            <h4>Olid Mohd Sayed</h4>
-                            <p>The impact of cyber threats in Software-Defined IoT Networks: evaluation and solutions. 2023-Current. Thesis. (Uni-Bonn, Germany).</p>
-                            <a href="data/thesis/Thesis_Olid.pdf" class="download-link">download</a>
-                        </div>
-                        
-                        <div class="student-card">
-                            <h4>MD Ashik Rezwan</h4>
-                            <p>The Impact of mobility in SDN-based protocols: evaluation and solutions. 2023-Current. Thesis. (Uni-Bonn, Germany).</p>
-                            <a href="data/thesis/Thesis_Ashik.pdf" class="download-link">download</a>
-                        </div>
-                        
-                        <div class="student-card">
-                            <h4>Victor S. Cardel</h4>
-                            <p>A Systematic Review and Q-Learning-based Design of Scheduling Functions for 6TiSCH Networks. 2023-2025. Thesis. (UFBA, Brazil).</p>
-                            <a href="https://repositorio.ufba.br/handle/ri/42742" class="download-link">download</a>
-                        </div>
-                        
-                        <div class="student-card">
-                            <h4>Sean Heinrich Matthäus Kloth</h4>
-                            <p>Resilient SDN Controller Against Cyber Threats in Tactical Networks. 2024. Thesis. (Uni-Bonn, Germany).</p>
-                            <a href="data/thesis/Thesis_Sean.pdf" class="download-link">download</a>
-                        </div>
-                        
-                        <div class="student-card">
-                            <h4>Philipp Zißner</h4>
-                            <p>Traffic model based on Heterogeneous Data Fusion to Support Intelligent Transportation Systems. 2022. Thesis. (Uni-Bonn, Germany).</p>
-                            <a href="data/thesis/Thesis_Philipp.pdf" class="download-link">download</a>
-                        </div>
-                        
-                        <div class="student-card">
-                            <h4>Johannes Loevenich</h4>
-                            <p>A stochastic uncertainty model to measure and improve the robustness of tactical systems in ever-changing communication scenarios. 2021. Thesis. (Uni-Bonn, Germany).</p>
-                            <a href="data/thesis/Thesis_Johannes.pdf" class="download-link">download</a>
-                        </div>
-                        
-                        <div class="student-card">
-                            <h4>Sharath Maligera Eswarappa</h4>
-                            <p>Adaptive QoS in SDN-enabled heterogeneous mobile tactical networks. 2021. Thesis. (Uni-Bonn, Germany).</p>
-                            <a href="data/thesis/Thesis_Sharath.pdf" class="download-link">download</a>
-                        </div>
-                        
-                        <div class="student-card">
-                            <h4>Pooja Hanavadi Balaraju</h4>
-                            <p>Shaping Dataflows with Ever-Changing Datarates in Tactical Networks. 2020. Thesis. (RWTH Aachen University, Germany).</p>
-                            <a href="data/thesis/Thesis_Pooja.pdf" class="download-link">download</a>
-                        </div>
-                        
-                        <div class="student-card">
-                            <h4>Adrián Kevin Toribio Silva</h4>
-                            <p>Design of QoS-constrained Dataflows to Test Store-and-forward Mechanisms in Tactical Networks. 2019. Thesis. (Uni-Bonn, Germany).</p>
-                            <a href="data/thesis/Thesis_Adrian.pdf" class="download-link">download</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="degree-subsection">
-                    <h4>Bachelor's Students</h4>
-                    <div class="student-count">9 students</div>
-                    <div class="students-categories">
-                        <div class="student-card">
-                            <h4>Gabriel Luiz Siqueira</h4>
-                            <p>Simulating cyber attacks and countermeasures using Cyber Operations Research Gym (CybORG). 2025-2026 (IC – Undergraduate Research, DCC-UFMG).</p>
-                            <a href="#" class="download-link">download</a>
-                        </div>
-                    
-                        <div class="student-card">
-                            <h4>Henrique Nietzsch Melo</h4>
-                            <p>Smart Home Automation. 2025-2026 (IC – Undergraduate Research, DCC-UFMG)</p>
-                            <a href="#" class="download-link">download</a>
-                        </div>
-
-                        <div class="student-card">
-                            <h4>Hudson Ferreira Luizo</h4>
-                            <p>Smart Farms. 2025-2026 (Undergraduate Research, SI-IFMG)</p>
-                            <a href="#" class="download-link">download</a>
-                        </div>
-                        
-                        <div class="student-card">
-                            <h4>Lucas N. Silva</h4>
-                            <p>A Framework for Analysis and Visualization of Mobility Traces. 2023 (UFOP, Brazil).</p>
-                            <a href="#" class="download-link">download</a>
-                        </div>
-                        
-                        <div class="student-card">
-                            <h4>Tobias Hürten</h4>
-                            <p>A Comparison of Adversarial Attacks against Reinforcement Learning-based Applications in Tactical Networks. 2023 (Uni-Bonn, Germany).</p>
-                            <a href="data/thesis/Thesis_Tobias_Hürten.pdf" class="download-link">download</a>
-                        </div>
-                        
-                        <div class="student-card">
-                            <h4>Luca Liberto</h4>
-                            <p>Comparing Detection Mechanisms for Adversarial Attacks within Reinforcement Learning-based Tactical Networks. 2023 (Uni-Bonn, Germany).</p>
-                            <a href="data/thesis/Thesis_Luca_Liberto.pdf" class="download-link">download</a>
-                        </div>
-                        
-                        <div class="student-card">
-                            <h4>Florian Spelter</h4>
-                            <p>Comparing the Robustness of Reinforcement Learning-Based Routing Algorithms Against Adversarial Attacks in Reinforcement Learning. 2023 (Uni-Bonn, Germany).</p>
-                            <a href="data/thesis/Thesis_Florian_Spelter.pdf" class="download-link">download</a>
-                        </div>
-                        
-                        <div class="student-card">
-                            <h4>Jonas Bode</h4>
-                            <p>Comparing Defenses for Robust Reinforcement Learning against Adversarial Attacks in Tactical Networks. 2023 (Uni-Bonn, Germany).</p>
-                            <a href="data/thesis/Thesis_Jonas_Bode.pdf" class="download-link">download</a>
-                        </div>
-                        
-                        <div class="student-card">
-                            <h4>Ígor Araújo</h4>
-                            <p>Participatory Social Sensor: A Framework to Social Media Data Acquisition and Analysis. 2019 (UFMG, Brazil).</p>
-                            <a href="https://sol.sbc.org.br/index.php/sbrc_estendido/article/view/7765" class="download-link">download</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container footer-content">
-            <ul class="footer-nav">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about-me.html">About Me</a></li>
-                <li><a href="research.html">Research</a></li>
-                <li><a href="lectures.html">Lectures</a></li>
-                <li><a href="students.html">Students</a></li>
-                <li><a href="publications.html">Publications</a></li>
-            </ul>
-            <div class="contact-info">
-                <a href="mailto:rettore@dcc.ufmg.br">rettore@dcc.ufmg.br</a>
-            </div>
-            <div class="copyright">
-                <p>Prof. Dr. Paulo Rettore</p>
-            </div>
-        </div>
-    </footer>
-    <script src="js/script.js"></script>
-</body>
+<!-- Current Advising Section -->
+<div class="advising-section current"><h3>Current Advising</h3><div class="degree-subsection"><h4><span class="lattes-locale" data-lattes-en="PhD Students" data-lattes-pt="Estudantes de doutorado">PhD Students</span></h4><div class="student-count"><span class="lattes-locale" data-lattes-en="1 students" data-lattes-pt="1 orientações">1 students</span></div><div class="students-categories"><div class="student-card" data-lattes-generated="true" data-lattes-key="luis henrique cantelli reis|estudo e analise sobre protocolos de roteamentos em redes de vants|2026|phd"><h4><span class="lattes-locale" data-lattes-en="Luis Henrique Cantelli Reis" data-lattes-pt="Luis Henrique Cantelli Reis">Luis Henrique Cantelli Reis</span></h4><p><span class="lattes-locale" data-lattes-en="Estudo e análise sobre protocolos de roteamentos em redes de VANTs. 2026. PhD. Universidade Federal de Minas Gerais" data-lattes-pt="Estudo e análise sobre protocolos de roteamentos em redes de VANTs. 2026. Doutorado. Universidade Federal de Minas Gerais">Estudo e análise sobre protocolos de roteamentos em redes de VANTs. 2026. PhD. Universidade Federal de Minas Gerais</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div></div></div><div class="degree-subsection"><h4><span class="lattes-locale" data-lattes-en="Master's Students" data-lattes-pt="Estudantes de mestrado">Master's Students</span></h4><div class="student-count"><span class="lattes-locale" data-lattes-en="7 students" data-lattes-pt="7 orientações">7 students</span></div><div class="students-categories"><div class="student-card" data-lattes-generated="true" data-lattes-key="zeyad emara|training multi agent drone positioning and routing in a real time network emulation|2026|masters"><h4><span class="lattes-locale" data-lattes-en="Zeyad Emara" data-lattes-pt="Zeyad Emara">Zeyad Emara</span></h4><p><span class="lattes-locale" data-lattes-en="Training Multi-agent Drone Positioning and Routing in a Real-time Network Emulation. 2026. Master's. University of Bonn" data-lattes-pt="Training Multi-agent Drone Positioning and Routing in a Real-time Network Emulation. 2026. Mestrado. University of Bonn">Training Multi-agent Drone Positioning and Routing in a Real-time Network Emulation. 2026. Master's. University of Bonn</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="vijay anantharaman|exploring generative ai tools to support the network security diagnosis|2026|masters"><h4><span class="lattes-locale" data-lattes-en="Vijay Anantharaman" data-lattes-pt="Vijay Anantharaman">Vijay Anantharaman</span></h4><p><span class="lattes-locale" data-lattes-en="Exploring generative AI tools to support the network security diagnosis. 2026. Master's. University of Bonn, Institut für Informatik" data-lattes-pt="Exploring generative AI tools to support the network security diagnosis. 2026. Mestrado. University of Bonn, Institut für Informatik">Exploring generative AI tools to support the network security diagnosis. 2026. Master's. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="suleiman odeh|simulating cyber attacks in realistic iot environment|2026|masters"><h4><span class="lattes-locale" data-lattes-en="Suleiman Odeh" data-lattes-pt="Suleiman Odeh">Suleiman Odeh</span></h4><p><span class="lattes-locale" data-lattes-en="Simulating Cyber Attacks in Realistic IoT environment. 2026. Master's. University of Bonn, Institut für Informatik" data-lattes-pt="Simulating Cyber Attacks in Realistic IoT environment. 2026. Mestrado. University of Bonn, Institut für Informatik">Simulating Cyber Attacks in Realistic IoT environment. 2026. Master's. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="johannes kretz|emulating cyber operations research gym cyborg|2026|masters"><h4><span class="lattes-locale" data-lattes-en="Johannes Kretz" data-lattes-pt="Johannes Kretz">Johannes Kretz</span></h4><p><span class="lattes-locale" data-lattes-en="Emulating Cyber Operations Research Gym (CybORG). 2026. Master's. University of Bonn, Institut für Informatik" data-lattes-pt="Emulating Cyber Operations Research Gym (CybORG). 2026. Mestrado. University of Bonn, Institut für Informatik">Emulating Cyber Operations Research Gym (CybORG). 2026. Master's. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="sebastian burfeid|netgen generative network environments|2025|masters"><h4><span class="lattes-locale" data-lattes-en="Sebastian Burfeid" data-lattes-pt="Sebastian Burfeid">Sebastian Burfeid</span></h4><p><span class="lattes-locale" data-lattes-en="NetGen: Generative Network Environments. 2025. Master's. University of Bonn, Institut für Informatik" data-lattes-pt="NetGen: Generative Network Environments. 2025. Mestrado. University of Bonn, Institut für Informatik">NetGen: Generative Network Environments. 2025. Master's. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="antonio de sousa cruz neto|avaliacao experimental do uso de modelos de linguagem de grande escala na geracao de codigos para automacao residencial e emulacao de redes sem fio|2025|masters"><h4><span class="lattes-locale" data-lattes-en="Antonio de Sousa Cruz Neto" data-lattes-pt="Antonio de Sousa Cruz Neto">Antonio de Sousa Cruz Neto</span></h4><p><span class="lattes-locale" data-lattes-en="Avaliação experimental do uso de modelos de linguagem de grande escala na geração de códigos para automação residencial e emulação de redes sem fio. 2025. Master's. Universidade Federal da Bahia" data-lattes-pt="Avaliação experimental do uso de modelos de linguagem de grande escala na geração de códigos para automação residencial e emulação de redes sem fio. 2025. Mestrado. Universidade Federal da Bahia">Avaliação experimental do uso de modelos de linguagem de grande escala na geração de códigos para automação residencial e emulação de redes sem fio. 2025. Master's. Universidade Federal da Bahia</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="leon luca lausberg|designing iot mobility model based on abstract relationships characterization and aplication|2024|masters"><h4><span class="lattes-locale" data-lattes-en="Leon Luca Lausberg" data-lattes-pt="Leon Luca Lausberg">Leon Luca Lausberg</span></h4><p><span class="lattes-locale" data-lattes-en="Designing IoT Mobility Model Based on Abstract Relationships: Characterization and Aplication. 2024. Master's. University of Bonn, Institut für Informatik" data-lattes-pt="Designing IoT Mobility Model Based on Abstract Relationships: Characterization and Aplication. 2024. Mestrado. University of Bonn, Institut für Informatik">Designing IoT Mobility Model Based on Abstract Relationships: Characterization and Aplication. 2024. Master's. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div></div></div><div class="degree-subsection"><h4><span class="lattes-locale" data-lattes-en="Bachelor's Students" data-lattes-pt="Estudantes de graduação">Bachelor's Students</span></h4><div class="student-count"><span class="lattes-locale" data-lattes-en="8 students" data-lattes-pt="8 orientações">8 students</span></div><div class="students-categories"><div class="student-card" data-lattes-generated="true" data-lattes-key="murilo santos lopes carvalho|fine tuning de modelos de linguagem para resolucao de problemas especificos em sistemas inteligentes|2026|bachelor"><h4><span class="lattes-locale" data-lattes-en="Murilo Santos Lopes Carvalho" data-lattes-pt="Murilo Santos Lopes Carvalho">Murilo Santos Lopes Carvalho</span></h4><p><span class="lattes-locale" data-lattes-en="Fine-tuning de Modelos de Linguagem para Resolução de Problemas Específicos em Sistemas Inteligentes. 2026. IC (Undergraduate Research). Universidade Federal de Lavras" data-lattes-pt="Fine-tuning de Modelos de Linguagem para Resolução de Problemas Específicos em Sistemas Inteligentes. 2026. IC (Iniciação Científica). Universidade Federal de Lavras">Fine-tuning de Modelos de Linguagem para Resolução de Problemas Específicos em Sistemas Inteligentes. 2026. IC (Undergraduate Research). Universidade Federal de Lavras</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="murilo bergo|deteccao de rotinas contexto e anomalias para automacao resiliente em casas inteligentes|2026|bachelor"><h4><span class="lattes-locale" data-lattes-en="Murilo Bergo" data-lattes-pt="Murilo Bergo">Murilo Bergo</span></h4><p><span class="lattes-locale" data-lattes-en="Detecção de Rotinas, Contexto e Anomalias para Automação Resiliente em Casas Inteligentes. 2026. IC (Undergraduate Research). Universidade Federal de Lavras" data-lattes-pt="Detecção de Rotinas, Contexto e Anomalias para Automação Resiliente em Casas Inteligentes. 2026. IC (Iniciação Científica). Universidade Federal de Lavras">Detecção de Rotinas, Contexto e Anomalias para Automação Resiliente em Casas Inteligentes. 2026. IC (Undergraduate Research). Universidade Federal de Lavras</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="matheus nogueira de souza|modelagem e simulacao de cenarios iot para casas inteligentes resilientes|2026|bachelor"><h4><span class="lattes-locale" data-lattes-en="Matheus Nogueira de Souza" data-lattes-pt="Matheus Nogueira de Souza">Matheus Nogueira de Souza</span></h4><p><span class="lattes-locale" data-lattes-en="Modelagem e Simulação de Cenários IoT para Casas Inteligentes Resilientes. 2026. IC (Undergraduate Research). Universidade Federal de Lavras" data-lattes-pt="Modelagem e Simulação de Cenários IoT para Casas Inteligentes Resilientes. 2026. IC (Iniciação Científica). Universidade Federal de Lavras">Modelagem e Simulação de Cenários IoT para Casas Inteligentes Resilientes. 2026. IC (Undergraduate Research). Universidade Federal de Lavras</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="maria eduarda da silva pereira|em direcao a um ambiente de aprendizado em ciberseguranca para treinamento de agentes autonomos|2026|bachelor"><h4><span class="lattes-locale" data-lattes-en="Maria Eduarda da Silva Pereira" data-lattes-pt="Maria Eduarda da Silva Pereira">Maria Eduarda da Silva Pereira</span></h4><p><span class="lattes-locale" data-lattes-en="Em Direção a um Ambiente de Aprendizado em Cibersegurança para Treinamento de Agentes Autônomos. 2026. IC (Undergraduate Research). Universidade Federal de Lavras" data-lattes-pt="Em Direção a um Ambiente de Aprendizado em Cibersegurança para Treinamento de Agentes Autônomos. 2026. IC (Iniciação Científica). Universidade Federal de Lavras">Em Direção a um Ambiente de Aprendizado em Cibersegurança para Treinamento de Agentes Autônomos. 2026. IC (Undergraduate Research). Universidade Federal de Lavras</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="lucas henrique barros duarte|identificacao de dispositivos iot e analise de seguranca por padroes de trafego de rede|2026|bachelor"><h4><span class="lattes-locale" data-lattes-en="Lucas Henrique Barros Duarte" data-lattes-pt="Lucas Henrique Barros Duarte">Lucas Henrique Barros Duarte</span></h4><p><span class="lattes-locale" data-lattes-en="Identificação de Dispositivos IoT e Análise de Segurança por Padrões de Tráfego de Rede. 2026. IC (Undergraduate Research). Universidade Federal de Lavras" data-lattes-pt="Identificação de Dispositivos IoT e Análise de Segurança por Padrões de Tráfego de Rede. 2026. IC (Iniciação Científica). Universidade Federal de Lavras">Identificação de Dispositivos IoT e Análise de Segurança por Padrões de Tráfego de Rede. 2026. IC (Undergraduate Research). Universidade Federal de Lavras</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="kaiky nassar santos silva|integracao de dispositivos nuvem e coleta de dados em um testbed de casa inteligente|2026|bachelor"><h4><span class="lattes-locale" data-lattes-en="Kaiky Nassar Santos Silva" data-lattes-pt="Kaiky Nassar Santos Silva">Kaiky Nassar Santos Silva</span></h4><p><span class="lattes-locale" data-lattes-en="Integração de Dispositivos, Nuvem e Coleta de Dados em um Testbed de Casa Inteligente. 2026. IC (Undergraduate Research). Universidade Federal de Lavras" data-lattes-pt="Integração de Dispositivos, Nuvem e Coleta de Dados em um Testbed de Casa Inteligente. 2026. IC (Iniciação Científica). Universidade Federal de Lavras">Integração de Dispositivos, Nuvem e Coleta de Dados em um Testbed de Casa Inteligente. 2026. IC (Undergraduate Research). Universidade Federal de Lavras</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="carolina carvalho mauricio silva|sistemas ciberfisicos em seguranca publica deteccao e treinamento de padroes em videos usando ai|2026|bachelor"><h4><span class="lattes-locale" data-lattes-en="Carolina Carvalho Maurício Silva" data-lattes-pt="Carolina Carvalho Maurício Silva">Carolina Carvalho Maurício Silva</span></h4><p><span class="lattes-locale" data-lattes-en="Sistemas ciberfísicos em segurança pública - detecção e treinamento de padrões em vídeos usando AI. 2026. IC (Undergraduate Research). Universidade Federal de Lavras" data-lattes-pt="Sistemas ciberfísicos em segurança pública - detecção e treinamento de padrões em vídeos usando AI. 2026. IC (Iniciação Científica). Universidade Federal de Lavras">Sistemas ciberfísicos em segurança pública - detecção e treinamento de padrões em vídeos usando AI. 2026. IC (Undergraduate Research). Universidade Federal de Lavras</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="augusto cremasco franco dias|seguranca e soberania em sistemas de inteligencia artificial vulnerabilidades e contramedidas em modelos de linguagem|2026|bachelor"><h4><span class="lattes-locale" data-lattes-en="Augusto Cremasco Franco Dias" data-lattes-pt="Augusto Cremasco Franco Dias">Augusto Cremasco Franco Dias</span></h4><p><span class="lattes-locale" data-lattes-en="Segurança e Soberania em Sistemas de Inteligência Artificial: Vulnerabilidades e Contramedidas em Modelos de Linguagem. 2026. IC (Undergraduate Research). Universidade Federal de Lavras" data-lattes-pt="Segurança e Soberania em Sistemas de Inteligência Artificial: Vulnerabilidades e Contramedidas em Modelos de Linguagem. 2026. IC (Iniciação Científica). Universidade Federal de Lavras">Segurança e Soberania em Sistemas de Inteligência Artificial: Vulnerabilidades e Contramedidas em Modelos de Linguagem. 2026. IC (Undergraduate Research). Universidade Federal de Lavras</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div></div></div></div>
+<!-- Concluded Advising Section -->
+<div class="advising-section concluded"><h3>Concluded Advising</h3><div class="degree-subsection"><h4><span class="lattes-locale" data-lattes-en="Master's Students" data-lattes-pt="Estudantes de mestrado">Master's Students</span></h4><div class="student-count"><span class="lattes-locale" data-lattes-en="10 students" data-lattes-pt="10 orientações">10 students</span></div><div class="students-categories"><div class="student-card" data-lattes-generated="true" data-lattes-key="shruthi devaraj|conflict resolution in train timetabling using alternative graphs and deep q networks|2025|masters"><h4><span class="lattes-locale" data-lattes-en="Shruthi Devaraj" data-lattes-pt="Shruthi Devaraj">Shruthi Devaraj</span></h4><p><span class="lattes-locale" data-lattes-en="Conflict Resolution in Train Timetabling Using Alternative Graphs and Deep Q-Networks. 2025. Master's. University of Bonn, Institut für Informatik" data-lattes-pt="Conflict Resolution in Train Timetabling Using Alternative Graphs and Deep Q-Networks. 2025. Mestrado. University of Bonn, Institut für Informatik">Conflict Resolution in Train Timetabling Using Alternative Graphs and Deep Q-Networks. 2025. Master's. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="data/thesis/Thesis_Shruthi.pdf"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="victor s cardel|ai based vs traditional scheduling functions for 6tisch networks a comparative analysis and development of new approaches|2023|masters"><h4><span class="lattes-locale" data-lattes-en="Victor S. Cardel" data-lattes-pt="Victor S. Cardel">Victor S. Cardel</span></h4><p><span class="lattes-locale" data-lattes-en="Ai-based Vs. Traditional Scheduling Functions For 6tisch Networks: A Comparative Analysis And Development Of New Approaches. 2023. Master's. Universidade Federal da Bahia" data-lattes-pt="Ai-based Vs. Traditional Scheduling Functions For 6tisch Networks: A Comparative Analysis And Development Of New Approaches. 2023. Mestrado. Universidade Federal da Bahia">Ai-based Vs. Traditional Scheduling Functions For 6tisch Networks: A Comparative Analysis And Development Of New Approaches. 2023. Master's. Universidade Federal da Bahia</span></p><a class="download-link" href="https://repositorio.ufba.br/handle/ri/42742"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="sean heinrich matthaus kloth|cyber defense system in software defined tactical networks|2023|masters"><h4><span class="lattes-locale" data-lattes-en="Sean Heinrich Matthäus Kloth" data-lattes-pt="Sean Heinrich Matthäus Kloth">Sean Heinrich Matthäus Kloth</span></h4><p><span class="lattes-locale" data-lattes-en="Cyber defense system in software-defined tactical networks. 2023. Master's. University of Bonn" data-lattes-pt="Cyber defense system in software-defined tactical networks. 2023. Mestrado. University of Bonn">Cyber defense system in software-defined tactical networks. 2023. Master's. University of Bonn</span></p><a class="download-link" href="data/thesis/Thesis_Sean.pdf"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="olid mohd sayed|the impact of cyber threats in sdn based protocols evaluation and solutions|2023|masters"><h4><span class="lattes-locale" data-lattes-en="Olid Mohd Sayed" data-lattes-pt="Olid Mohd Sayed">Olid Mohd Sayed</span></h4><p><span class="lattes-locale" data-lattes-en="The impact of cyber threats in SDN-based protocols: evaluation and solutions. 2023. Master's. University of Bonn" data-lattes-pt="The impact of cyber threats in SDN-based protocols: evaluation and solutions. 2023. Mestrado. University of Bonn">The impact of cyber threats in SDN-based protocols: evaluation and solutions. 2023. Master's. University of Bonn</span></p><a class="download-link" href="data/thesis/Thesis_Olid.pdf"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="md ashik rezwan|the impact of mobility in sdn based protocols evaluation and solutions|2023|masters"><h4><span class="lattes-locale" data-lattes-en="MD Ashik Rezwan" data-lattes-pt="MD Ashik Rezwan">MD Ashik Rezwan</span></h4><p><span class="lattes-locale" data-lattes-en="The Impact of mobility in SDN-based protocols: evaluation and solutions. 2023. Master's. University of Bonn" data-lattes-pt="The Impact of mobility in SDN-based protocols: evaluation and solutions. 2023. Mestrado. University of Bonn">The Impact of mobility in SDN-based protocols: evaluation and solutions. 2023. Master's. University of Bonn</span></p><a class="download-link" href="data/thesis/Thesis_Ashik.pdf"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="philipp zissner|traffic model based on heterogeneous data fusion to support intelligent transportation|2022|masters"><h4><span class="lattes-locale" data-lattes-en="Philipp Zißner" data-lattes-pt="Philipp Zißner">Philipp Zißner</span></h4><p><span class="lattes-locale" data-lattes-en="Traffic Model based on Heterogeneous Data Fusion to support Intelligent Transportation. 2022. Master's. University of Bonn, Institut für Informatik" data-lattes-pt="Traffic Model based on Heterogeneous Data Fusion to support Intelligent Transportation. 2022. Mestrado. University of Bonn, Institut für Informatik">Traffic Model based on Heterogeneous Data Fusion to support Intelligent Transportation. 2022. Master's. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="data/thesis/Thesis_Philipp.pdf"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="sharath maligera eswarappa|adaptive qos in sdn enabled heterogeneous mobile tactical networks|2021|masters"><h4><span class="lattes-locale" data-lattes-en="Sharath Maligera Eswarappa" data-lattes-pt="Sharath Maligera Eswarappa">Sharath Maligera Eswarappa</span></h4><p><span class="lattes-locale" data-lattes-en="Adaptive QoS in SDN-enabled heterogeneous mobile tactical networks. 2021. Master's. University of Bonn, Institut für Informatik" data-lattes-pt="Adaptive QoS in SDN-enabled heterogeneous mobile tactical networks. 2021. Mestrado. University of Bonn, Institut für Informatik">Adaptive QoS in SDN-enabled heterogeneous mobile tactical networks. 2021. Master's. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="data/thesis/Thesis_Sharath.pdf"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="johannes loevenich|a stochastic uncertainty model to measure and improve the robustness of tactical systems in ever changing communication scenarios|2021|masters"><h4><span class="lattes-locale" data-lattes-en="Johannes Loevenich" data-lattes-pt="Johannes Loevenich">Johannes Loevenich</span></h4><p><span class="lattes-locale" data-lattes-en="A stochastic uncertainty model to measure and improve the robustness of tactical systems in ever-changing communication scenarios. 2021. Master's. University of Bonn, Institut für Informatik" data-lattes-pt="A stochastic uncertainty model to measure and improve the robustness of tactical systems in ever-changing communication scenarios. 2021. Mestrado. University of Bonn, Institut für Informatik">A stochastic uncertainty model to measure and improve the robustness of tactical systems in ever-changing communication scenarios. 2021. Master's. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="data/thesis/Thesis_Johannes.pdf"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="pooja hanavadi balaraju|shaping dataflows with ever changing datarates in tactical networks|2020|masters"><h4><span class="lattes-locale" data-lattes-en="Pooja Hanavadi Balaraju" data-lattes-pt="Pooja Hanavadi Balaraju">Pooja Hanavadi Balaraju</span></h4><p><span class="lattes-locale" data-lattes-en="Shaping Dataflows with Ever-changing Datarates in Tactical Networks. 2020. Master's. RWTHA Aachen University" data-lattes-pt="Shaping Dataflows with Ever-changing Datarates in Tactical Networks. 2020. Mestrado. RWTHA Aachen University">Shaping Dataflows with Ever-changing Datarates in Tactical Networks. 2020. Master's. RWTHA Aachen University</span></p><a class="download-link" href="data/thesis/Thesis_Pooja.pdf"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="adrian kevin toribio silva|design of qos constrained dataflows to test store and forward mechanisms in tactical networks|2019|masters"><h4><span class="lattes-locale" data-lattes-en="Adrián Kevin Toribio Silva" data-lattes-pt="Adrián Kevin Toribio Silva">Adrián Kevin Toribio Silva</span></h4><p><span class="lattes-locale" data-lattes-en="Design of QoS-constrained Dataflows to Test Store-and-forward Mechanisms in Tactical Networks. 2019. Master's. University of Bonn" data-lattes-pt="Design of QoS-constrained Dataflows to Test Store-and-forward Mechanisms in Tactical Networks. 2019. Mestrado. University of Bonn">Design of QoS-constrained Dataflows to Test Store-and-forward Mechanisms in Tactical Networks. 2019. Master's. University of Bonn</span></p><a class="download-link" href="data/thesis/Thesis_Adrian.pdf"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div></div></div><div class="degree-subsection"><h4><span class="lattes-locale" data-lattes-en="Bachelor's Students" data-lattes-pt="Estudantes de graduação">Bachelor's Students</span></h4><div class="student-count"><span class="lattes-locale" data-lattes-en="7 students" data-lattes-pt="7 orientações">7 students</span></div><div class="students-categories"><div class="student-card" data-lattes-generated="true" data-lattes-key="matheus machado souza paraiso|sistemas resilientes para ambientes inteligentes|2026|bachelor"><h4><span class="lattes-locale" data-lattes-en="Matheus Machado Souza Paraíso" data-lattes-pt="Matheus Machado Souza Paraíso">Matheus Machado Souza Paraíso</span></h4><p><span class="lattes-locale" data-lattes-en="Sistemas Resilientes para Ambientes Inteligentes. 2026. IC (Undergraduate Research). Universidade Federal da Bahia" data-lattes-pt="Sistemas Resilientes para Ambientes Inteligentes. 2026. IC (Iniciação Científica). Universidade Federal da Bahia">Sistemas Resilientes para Ambientes Inteligentes. 2026. IC (Undergraduate Research). Universidade Federal da Bahia</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="hudson ferreira luiz|em direcao a um sistema de irrigacao adaptativo baseado em aprendizado por reforco|2026|bachelor"><h4><span class="lattes-locale" data-lattes-en="Hudson Ferreira Luiz" data-lattes-pt="Hudson Ferreira Luiz">Hudson Ferreira Luiz</span></h4><p><span class="lattes-locale" data-lattes-en="Em Direção a um Sistema de Irrigação Adaptativo Baseado em Aprendizado por Reforço. 2026. TCC (Undergraduate Final Project). Instituto Federal Minas Gerais" data-lattes-pt="Em Direção a um Sistema de Irrigação Adaptativo Baseado em Aprendizado por Reforço. 2026. TCC (Trabalho de Conclusão de Curso). Instituto Federal Minas Gerais">Em Direção a um Sistema de Irrigação Adaptativo Baseado em Aprendizado por Reforço. 2026. TCC (Undergraduate Final Project). Instituto Federal Minas Gerais</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="henrique nietzsch melo|em direcao a um sistema de protecao da identidade de dispositivos iot baseado em classificacao de trafego e geracao de ruido|2026|bachelor"><h4><span class="lattes-locale" data-lattes-en="Henrique Nietzsch Melo" data-lattes-pt="Henrique Nietzsch Melo">Henrique Nietzsch Melo</span></h4><p><span class="lattes-locale" data-lattes-en="Em direção a um Sistema de Proteção da Identidade de Dispositivos IoT Baseado em Classificação de Tráfego e Geração de Ruído. 2026. IC (Undergraduate Research). Universidade Federal de Minas Gerais" data-lattes-pt="Em direção a um Sistema de Proteção da Identidade de Dispositivos IoT Baseado em Classificação de Tráfego e Geração de Ruído. 2026. IC (Iniciação Científica). Universidade Federal de Minas Gerais">Em direção a um Sistema de Proteção da Identidade de Dispositivos IoT Baseado em Classificação de Tráfego e Geração de Ruído. 2026. IC (Undergraduate Research). Universidade Federal de Minas Gerais</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="gabriel luiz siqueira|em direcao a uma interface de visualizacao e aprendizado para o cyborg um ambiente para agentes ciberneticos autonomos|2026|bachelor"><h4><span class="lattes-locale" data-lattes-en="Gabriel Luiz Siqueira" data-lattes-pt="Gabriel Luiz Siqueira">Gabriel Luiz Siqueira</span></h4><p><span class="lattes-locale" data-lattes-en="Em Direção a uma Interface de Visualização e Aprendizado para o CybORG: um Ambiente para Agentes Cibernéticos Autônomos. 2026. IC (Undergraduate Research). Universidade Federal de Minas Gerais" data-lattes-pt="Em Direção a uma Interface de Visualização e Aprendizado para o CybORG: um Ambiente para Agentes Cibernéticos Autônomos. 2026. IC (Iniciação Científica). Universidade Federal de Minas Gerais">Em Direção a uma Interface de Visualização e Aprendizado para o CybORG: um Ambiente para Agentes Cibernéticos Autônomos. 2026. IC (Undergraduate Research). Universidade Federal de Minas Gerais</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="marcio pinto de carvalho filho|quantificando a mobilidade na internet das coisas|2025|bachelor"><h4><span class="lattes-locale" data-lattes-en="Márcio Pinto de Carvalho Filho" data-lattes-pt="Márcio Pinto de Carvalho Filho">Márcio Pinto de Carvalho Filho</span></h4><p><span class="lattes-locale" data-lattes-en="Quantificando a mobilidade na Internet das Coisas. 2025. IC (Undergraduate Research). Universidade Federal da Bahia" data-lattes-pt="Quantificando a mobilidade na Internet das Coisas. 2025. IC (Iniciação Científica). Universidade Federal da Bahia">Quantificando a mobilidade na Internet das Coisas. 2025. IC (Undergraduate Research). Universidade Federal da Bahia</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="joao victor santana coelho|avaliacao de desempenho de solucoes de redes definidas por software em cenarios moveis|2025|bachelor"><h4><span class="lattes-locale" data-lattes-en="João Victor Santana Coelho" data-lattes-pt="João Victor Santana Coelho">João Victor Santana Coelho</span></h4><p><span class="lattes-locale" data-lattes-en="Avaliação De Desempenho De Soluções De Redes Definidas Por Software Em Cenários Móveis. 2025. IC (Undergraduate Research). Universidade Federal da Bahia" data-lattes-pt="Avaliação De Desempenho De Soluções De Redes Definidas Por Software Em Cenários Móveis. 2025. IC (Iniciação Científica). Universidade Federal da Bahia">Avaliação De Desempenho De Soluções De Redes Definidas Por Software Em Cenários Móveis. 2025. IC (Undergraduate Research). Universidade Federal da Bahia</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="lucas n silva|a framework for analysis and visualization of mobility traces|2022|bachelor"><h4><span class="lattes-locale" data-lattes-en="Lucas N. Silva" data-lattes-pt="Lucas N. Silva">Lucas N. Silva</span></h4><p><span class="lattes-locale" data-lattes-en="A Framework for Analysis and Visualization of Mobility Traces. 2022. TCC (Undergraduate Final Project). Universidade Federal de Ouro Preto" data-lattes-pt="A Framework for Analysis and Visualization of Mobility Traces. 2022. TCC (Trabalho de Conclusão de Curso). Universidade Federal de Ouro Preto">A Framework for Analysis and Visualization of Mobility Traces. 2022. TCC (Undergraduate Final Project). Universidade Federal de Ouro Preto</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div></div></div><div class="degree-subsection"><h4><span class="lattes-locale" data-lattes-en="Other Advising" data-lattes-pt="Outras orientações">Other Advising</span></h4><div class="student-count"><span class="lattes-locale" data-lattes-en="23 students" data-lattes-pt="23 orientações">23 students</span></div><div class="students-categories"><div class="student-card" data-lattes-generated="true" data-lattes-key="vijay anantharaman|using generative ai tools to support the network security diagnosis|2026|other"><h4><span class="lattes-locale" data-lattes-en="Vijay Anantharaman" data-lattes-pt="Vijay Anantharaman">Vijay Anantharaman</span></h4><p><span class="lattes-locale" data-lattes-en="Using generative AI tools to support the network security diagnosis. 2026. Other advising. University of Bonn, Institut für Informatik" data-lattes-pt="Using generative AI tools to support the network security diagnosis. 2026. Orientação de outra natureza. University of Bonn, Institut für Informatik">Using generative AI tools to support the network security diagnosis. 2026. Other advising. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="suleiman odeh|simulating cyber attacks and countermeasures using cyber operations research gym cyborg|2026|other"><h4><span class="lattes-locale" data-lattes-en="Suleiman Odeh" data-lattes-pt="Suleiman Odeh">Suleiman Odeh</span></h4><p><span class="lattes-locale" data-lattes-en="Simulating cyber attacks and countermeasures using Cyber Operations Research Gym (CybORG). 2026. Other advising. University of Bonn, Institut für Informatik" data-lattes-pt="Simulating cyber attacks and countermeasures using Cyber Operations Research Gym (CybORG). 2026. Orientação de outra natureza. University of Bonn, Institut für Informatik">Simulating cyber attacks and countermeasures using Cyber Operations Research Gym (CybORG). 2026. Other advising. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="rabie alawad|using generative ai tools to support network diagnosis|2026|other"><h4><span class="lattes-locale" data-lattes-en="Rabie Alawad" data-lattes-pt="Rabie Alawad">Rabie Alawad</span></h4><p><span class="lattes-locale" data-lattes-en="Using generative AI tools to support network diagnosis. 2026. Other advising. University of Bonn, Institut für Informatik" data-lattes-pt="Using generative AI tools to support network diagnosis. 2026. Orientação de outra natureza. University of Bonn, Institut für Informatik">Using generative AI tools to support network diagnosis. 2026. Other advising. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="polina piskareva|using ml to support network traffic classification|2026|other"><h4><span class="lattes-locale" data-lattes-en="Polina Piskareva" data-lattes-pt="Polina Piskareva">Polina Piskareva</span></h4><p><span class="lattes-locale" data-lattes-en="Using ML to support network traffic classification. 2026. Other advising. University of Bonn, Institut für Informatik" data-lattes-pt="Using ML to support network traffic classification. 2026. Orientação de outra natureza. University of Bonn, Institut für Informatik">Using ML to support network traffic classification. 2026. Other advising. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="pascal weidenhammer|using generative ai tools to support the network security diagnosis|2026|other"><h4><span class="lattes-locale" data-lattes-en="Pascal Weidenhammer" data-lattes-pt="Pascal Weidenhammer">Pascal Weidenhammer</span></h4><p><span class="lattes-locale" data-lattes-en="Using generative AI tools to support the network security diagnosis. 2026. Other advising. University of Bonn, Institut für Informatik" data-lattes-pt="Using generative AI tools to support the network security diagnosis. 2026. Orientação de outra natureza. University of Bonn, Institut für Informatik">Using generative AI tools to support the network security diagnosis. 2026. Other advising. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="michelle joustine stivala morales|federated learning improving security in tactical networks|2026|other"><h4><span class="lattes-locale" data-lattes-en="Michelle Joustine Stivala Morales" data-lattes-pt="Michelle Joustine Stivala Morales">Michelle Joustine Stivala Morales</span></h4><p><span class="lattes-locale" data-lattes-en="Federated Learning improving security in tactical networks. 2026. Other advising. University of Bonn, Institut für Informatik" data-lattes-pt="Federated Learning improving security in tactical networks. 2026. Orientação de outra natureza. University of Bonn, Institut für Informatik">Federated Learning improving security in tactical networks. 2026. Other advising. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="lennart kaulen|using generative ai tools to support network diagnosis|2026|other"><h4><span class="lattes-locale" data-lattes-en="Lennart Kaulen" data-lattes-pt="Lennart Kaulen">Lennart Kaulen</span></h4><p><span class="lattes-locale" data-lattes-en="Using generative AI tools to support network diagnosis. 2026. Other advising. University of Bonn, Institut für Informatik" data-lattes-pt="Using generative AI tools to support network diagnosis. 2026. Orientação de outra natureza. University of Bonn, Institut für Informatik">Using generative AI tools to support network diagnosis. 2026. Other advising. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="johannes kretz|training autonomous cyber defense agents acda from theory to practice|2026|other"><h4><span class="lattes-locale" data-lattes-en="Johannes Kretz" data-lattes-pt="Johannes Kretz">Johannes Kretz</span></h4><p><span class="lattes-locale" data-lattes-en="Training Autonomous Cyber Defense Agents (ACDA): From Theory to Practice. 2026. Other advising. University of Bonn, Institut für Informatik" data-lattes-pt="Training Autonomous Cyber Defense Agents (ACDA): From Theory to Practice. 2026. Orientação de outra natureza. University of Bonn, Institut für Informatik">Training Autonomous Cyber Defense Agents (ACDA): From Theory to Practice. 2026. Other advising. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="johannes kretz|simulating cyber attacks and countermeasures using cyber operations research gym cyborg|2026|other"><h4><span class="lattes-locale" data-lattes-en="Johannes Kretz" data-lattes-pt="Johannes Kretz">Johannes Kretz</span></h4><p><span class="lattes-locale" data-lattes-en="Simulating cyber attacks and countermeasures using Cyber Operations Research Gym (CybORG). 2026. Other advising. University of Bonn, Institut für Informatik" data-lattes-pt="Simulating cyber attacks and countermeasures using Cyber Operations Research Gym (CybORG). 2026. Orientação de outra natureza. University of Bonn, Institut für Informatik">Simulating cyber attacks and countermeasures using Cyber Operations Research Gym (CybORG). 2026. Other advising. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="jakob hafke|a systematic comparison of synthetic and realistic tactical mobility models|2026|other"><h4><span class="lattes-locale" data-lattes-en="Jakob Hafke" data-lattes-pt="Jakob Hafke">Jakob Hafke</span></h4><p><span class="lattes-locale" data-lattes-en="A Systematic Comparison of Synthetic and Realistic Tactical Mobility Models. 2026. Other advising. University of Bonn, Institut für Informatik" data-lattes-pt="A Systematic Comparison of Synthetic and Realistic Tactical Mobility Models. 2026. Orientação de outra natureza. University of Bonn, Institut für Informatik">A Systematic Comparison of Synthetic and Realistic Tactical Mobility Models. 2026. Other advising. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="ali rezaee|using ml to support network traffic classification|2026|other"><h4><span class="lattes-locale" data-lattes-en="Ali Rezaee" data-lattes-pt="Ali Rezaee">Ali Rezaee</span></h4><p><span class="lattes-locale" data-lattes-en="Using ML to support network traffic classification. 2026. Other advising. University of Bonn, Institut für Informatik" data-lattes-pt="Using ML to support network traffic classification. 2026. Orientação de outra natureza. University of Bonn, Institut für Informatik">Using ML to support network traffic classification. 2026. Other advising. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="theo raimbault|reduce control overhead and increase network security an openflow lightweight protocol for tactical networks|2024|other"><h4><span class="lattes-locale" data-lattes-en="Theo Raimbault" data-lattes-pt="Theo Raimbault">Theo Raimbault</span></h4><p><span class="lattes-locale" data-lattes-en="Reduce control overhead and increase network security - An OpenFlow lightweight protocol for tactical networks. 2024. Other advising. University of Bonn, Institut für Informatik" data-lattes-pt="Reduce control overhead and increase network security - An OpenFlow lightweight protocol for tactical networks. 2024. Orientação de outra natureza. University of Bonn, Institut für Informatik">Reduce control overhead and increase network security - An OpenFlow lightweight protocol for tactical networks. 2024. Other advising. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="shruthi devaraj|adding new mobility models into the mininet wifi emulator|2024|other"><h4><span class="lattes-locale" data-lattes-en="Shruthi Devaraj" data-lattes-pt="Shruthi Devaraj">Shruthi Devaraj</span></h4><p><span class="lattes-locale" data-lattes-en="Adding new mobility models into the Mininet-WiFi emulator. 2024. Other advising. University of Bonn, Institut für Informatik" data-lattes-pt="Adding new mobility models into the Mininet-WiFi emulator. 2024. Orientação de outra natureza. University of Bonn, Institut für Informatik">Adding new mobility models into the Mininet-WiFi emulator. 2024. Other advising. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="data/thesis/Thesis_Shruthi.pdf"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="sebastian burfeid|using generative ai tools to create network environments|2024|other"><h4><span class="lattes-locale" data-lattes-en="Sebastian Burfeid" data-lattes-pt="Sebastian Burfeid">Sebastian Burfeid</span></h4><p><span class="lattes-locale" data-lattes-en="Using generative AI tools to create network environments. 2024. Other advising. University of Bonn, Institut für Informatik" data-lattes-pt="Using generative AI tools to create network environments. 2024. Orientação de outra natureza. University of Bonn, Institut für Informatik">Using generative AI tools to create network environments. 2024. Other advising. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="leon luca lausberg|exploring mobile entities interactions to build resilient systems|2024|other"><h4><span class="lattes-locale" data-lattes-en="Leon Luca Lausberg" data-lattes-pt="Leon Luca Lausberg">Leon Luca Lausberg</span></h4><p><span class="lattes-locale" data-lattes-en="Exploring Mobile Entities Interactions to Build Resilient Systems. 2024. Other advising. University of Bonn, Institut für Informatik" data-lattes-pt="Exploring Mobile Entities Interactions to Build Resilient Systems. 2024. Orientação de outra natureza. University of Bonn, Institut für Informatik">Exploring Mobile Entities Interactions to Build Resilient Systems. 2024. Other advising. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="sean heinrich matthaus kloth|towards robust sdn controllers against cyber threats|2023|other"><h4><span class="lattes-locale" data-lattes-en="Sean Heinrich Matthäus Kloth" data-lattes-pt="Sean Heinrich Matthäus Kloth">Sean Heinrich Matthäus Kloth</span></h4><p><span class="lattes-locale" data-lattes-en="Towards robust SDN controllers against cyber threats. 2023. Other advising. University of Bonn, Institut für Informatik" data-lattes-pt="Towards robust SDN controllers against cyber threats. 2023. Orientação de outra natureza. University of Bonn, Institut für Informatik">Towards robust SDN controllers against cyber threats. 2023. Other advising. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="data/thesis/Thesis_Sean.pdf"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="rezwan md ashik|rezwan md ashik|2022|other"><h4><span class="lattes-locale" data-lattes-en="Rezwan Md Ashik" data-lattes-pt="Rezwan Md Ashik">Rezwan Md Ashik</span></h4><p><span class="lattes-locale" data-lattes-en="Rezwan Md Ashik. 2022. Other advising. University of Bonn, Institut für Informatik" data-lattes-pt="Rezwan Md Ashik. 2022. Orientação de outra natureza. University of Bonn, Institut für Informatik">Rezwan Md Ashik. 2022. Other advising. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="merlin von rechenberg|detecting mobility patterns to adapt the user data flow a learning based approach for manets|2022|other"><h4><span class="lattes-locale" data-lattes-en="Merlin von Rechenberg" data-lattes-pt="Merlin von Rechenberg">Merlin von Rechenberg</span></h4><p><span class="lattes-locale" data-lattes-en="Detecting mobility patterns to adapt the user data flow: a learning-based approach for MANETs. 2022. Other advising. University of Bonn, Institut für Informatik" data-lattes-pt="Detecting mobility patterns to adapt the user data flow: a learning-based approach for MANETs. 2022. Orientação de outra natureza. University of Bonn, Institut für Informatik">Detecting mobility patterns to adapt the user data flow: a learning-based approach for MANETs. 2022. Other advising. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="philipp zissner|combining different data sources of transportation systems to building solutions for smart cities|2021|other"><h4><span class="lattes-locale" data-lattes-en="Philipp Zißner" data-lattes-pt="Philipp Zißner">Philipp Zißner</span></h4><p><span class="lattes-locale" data-lattes-en="Combining different data sources of transportation systems to building solutions for smart cities. 2021. Other advising. University of Bonn, Institut für Informatik" data-lattes-pt="Combining different data sources of transportation systems to building solutions for smart cities. 2021. Orientação de outra natureza. University of Bonn, Institut für Informatik">Combining different data sources of transportation systems to building solutions for smart cities. 2021. Other advising. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="data/thesis/Thesis_Philipp.pdf"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="merlin von rechenberg|adapting the system behavior through a learned based approach in manets|2020|other"><h4><span class="lattes-locale" data-lattes-en="Merlin von Rechenberg" data-lattes-pt="Merlin von Rechenberg">Merlin von Rechenberg</span></h4><p><span class="lattes-locale" data-lattes-en="Adapting the system behavior through a learned-based approach in MANETs. 2020. Other advising. University of Bonn, Institut für Informatik" data-lattes-pt="Adapting the system behavior through a learned-based approach in MANETs. 2020. Orientação de outra natureza. University of Bonn, Institut für Informatik">Adapting the system behavior through a learned-based approach in MANETs. 2020. Other advising. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="#"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="sharath maligera eswarappa|multi layer data acquisition for rapid data analysis in tactical networks|2019|other"><h4><span class="lattes-locale" data-lattes-en="Sharath Maligera Eswarappa" data-lattes-pt="Sharath Maligera Eswarappa">Sharath Maligera Eswarappa</span></h4><p><span class="lattes-locale" data-lattes-en="Multi-layer Data Acquisition for Rapid Data Analysis in Tactical Networks. 2019. Other advising. University of Bonn, Institut für Informatik" data-lattes-pt="Multi-layer Data Acquisition for Rapid Data Analysis in Tactical Networks. 2019. Orientação de outra natureza. University of Bonn, Institut für Informatik">Multi-layer Data Acquisition for Rapid Data Analysis in Tactical Networks. 2019. Other advising. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="data/thesis/Thesis_Sharath.pdf"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="johannes loevenich|data transformations for link fault detection in tactical networks|2019|other"><h4><span class="lattes-locale" data-lattes-en="Johannes Loevenich" data-lattes-pt="Johannes Loevenich">Johannes Loevenich</span></h4><p><span class="lattes-locale" data-lattes-en="Data Transformations for Link Fault Detection in Tactical Networks. 2019. Other advising. University of Bonn, Institut für Informatik" data-lattes-pt="Data Transformations for Link Fault Detection in Tactical Networks. 2019. Orientação de outra natureza. University of Bonn, Institut für Informatik">Data Transformations for Link Fault Detection in Tactical Networks. 2019. Other advising. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="data/thesis/Thesis_Johannes.pdf"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div><div class="student-card" data-lattes-generated="true" data-lattes-key="igor araujo|participatory social sensor a framework to social media data acquisition and analysis|2019|other"><h4><span class="lattes-locale" data-lattes-en="Ígor Araújo" data-lattes-pt="Ígor Araújo">Ígor Araújo</span></h4><p><span class="lattes-locale" data-lattes-en="Participatory Social Sensor: A Framework to Social Media Data Acquisition and Analysis. 2019. Other advising. University of Bonn, Institut für Informatik" data-lattes-pt="Participatory Social Sensor: A Framework to Social Media Data Acquisition and Analysis. 2019. Orientação de outra natureza. University of Bonn, Institut für Informatik">Participatory Social Sensor: A Framework to Social Media Data Acquisition and Analysis. 2019. Other advising. University of Bonn, Institut für Informatik</span></p><a class="download-link" href="https://sol.sbc.org.br/index.php/sbrc_estendido/article/view/7765"><span class="lattes-locale" data-lattes-en="Download" data-lattes-pt="Baixar">Download</span></a></div></div></div></div>
+</div>
+</section>
+<!-- Footer -->
+<footer>
+<div class="container footer-content">
+<ul class="footer-nav">
+<li><a href="index.html">Home</a></li>
+<li><a href="about-me.html">About Me</a></li>
+<li><a href="research.html">Research</a></li>
+<li><a href="lectures.html">Lectures</a></li>
+<li><a href="students.html">Students</a></li>
+<li><a href="publications.html">Publications</a></li>
+</ul>
+<div class="contact-info">
+<a href="mailto:rettore@dcc.ufmg.br">rettore@dcc.ufmg.br</a>
+</div>
+<div class="copyright">
+<p>Prof. Dr. Paulo Rettore</p>
+</div>
+</div>
+</footer>
+<script src="js/script.js"></script>
+<script id="lattes-i18n-controller">
+(() => {
+  const isPt = (value) => String(value || '').toLowerCase().startsWith('pt');
+  const current = () => {
+    const stored = localStorage.getItem('siteLanguage') || localStorage.getItem('language');
+    return isPt(stored || document.body?.dataset.language || document.documentElement.lang) ? 'pt' : 'en';
+  };
+  const apply = (language) => {
+    const lang = isPt(language) ? 'pt' : 'en';
+    document.querySelectorAll('[data-lattes-en][data-lattes-pt]').forEach((node) => {
+      node.textContent = lang === 'pt' ? node.dataset.lattesPt : node.dataset.lattesEn;
+    });
+  };
+  window.addEventListener('languageChanged', (event) => apply(event.detail?.lang || current()));
+  // O site pessoal dispara languageChanged; o RISE Group atualiza somente html[lang].
+  new MutationObserver(() => apply(document.documentElement.lang || current()))
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  apply(current());
+})();
+</script></body>
 </html>
