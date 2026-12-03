@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orientações para a Prova 2 — GAC124 IAlg</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/simple.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* A folha compartilhada mantém todas as seções em flex; Reveal precisa ocultar as inativas. */
+    body.slides-page .reveal:not(.overview) .slides > section:not(.present) { display: none !important; }
+    body.slides-page .reveal .slides > section.present { display: flex !important; }
+    body.slides-page .reveal .step-list { list-style: none !important; }
+    .week-tag {
+      display: inline-block;
+      color: #008B45;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+    .big-time {
+      color: #003366;
+      font-weight: 800;
+      font-size: 1.45em;
+      text-align: center;
+      margin: 0 auto 8px;
+    }
+    .card-title {
+      color: #003366;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .rule-label {
+      color: #003366;
+      font-weight: 700;
+    }
+    @media (max-width: 768px) {
+      body.slides-page .reveal section { padding: 24px !important; }
+    }
+  </style>
+</head>
+<body class="slides-page">
+<div class="reveal">
+<div class="slides">
+
+<section class="title-slide">
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="Universidade Federal de Lavras"></div>
+  <h1>📝 Prova 2</h1>
+  <div class="subtitle">Orientações para começar com clareza</div>
+  <div class="author">
+    <p class="week-tag">Semana 16 — Projeto / Prova 2</p>
+    <p>Entrega do projeto e aplicação da Prova 2</p>
+    <p>GAC124 — Introdução aos Algoritmos</p>
+  </div>
+</section>
+
+<section>
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="Universidade Federal de Lavras"></div>
+  <h2>⏱️ Regras gerais da prova</h2>
+  <div class="two-column">
+    <div><h3 class="card-title">100 minutos</h3><p>Organize o tempo para ler, implementar e revisar sua solução.</p></div>
+    <div><h3 class="card-title">Individual e sem consulta</h3><p>Realize a avaliação individualmente, sem consultar materiais.</p></div>
+    <div><h3 class="card-title">Sem dispositivos eletrônicos</h3><p>Celulares e demais dispositivos devem permanecer desligados e guardados durante toda a prova.</p></div>
+    <div><h3 class="card-title">C++ e bibliotecas autorizadas</h3><p>Use C++ e somente as bibliotecas padrão permitidas pelas instruções da avaliação.</p></div>
+  </div>
+  <div class="info-box"><p>A avaliação é cumulativa. A correção considera o resultado, a lógica e a forma de implementação.</p></div>
+</section>
+
+<section>
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="Universidade Federal de Lavras"></div>
+  <h2>🔎 Antes de escrever código</h2>
+  <div class="three-column">
+    <div><h3>1. Entrada</h3><p>Identifique os dados recebidos, sua ordem e o formato esperado.</p></div>
+    <div><h3>2. Processamento</h3><p>Separe as etapas e destaque as restrições e o algoritmo solicitado.</p></div>
+    <div><h3>3. Saída</h3><p>Confira exatamente o que deve ser exibido ou gravado; evite mensagens extras.</p></div>
+  </div>
+  <ul class="step-list">
+    <li>Leia a questão inteira antes de começar e divida o trabalho em partes.</li>
+    <li>Se houver código-base, preserve as partes fornecidas e complete somente o que for solicitado.</li>
+    <li>Respeite nomes, formatos, limites e demais condições descritos no enunciado.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="Universidade Federal de Lavras"></div>
+  <h2>🧩 Regras para implementar</h2>
+  <ul class="step-list">
+    <li>Use o algoritmo pedido. Não o substitua por uma função pronta que faça o mesmo trabalho.</li>
+    <li>Preserve o código-base fornecido e complete apenas as partes solicitadas, sem alterar estruturas ou funções que o enunciado manda manter.</li>
+    <li>Use somente as bibliotecas autorizadas; não acrescente variáveis globais ou texto extra na saída quando isso for proibido.</li>
+    <li><code>return</code>: somente para retornar de uma função. <code>break</code>: somente em <code>switch/case</code>. <code>continue</code>: não permitido.</li>
+    <li>Quando usar memória dinâmica ou recursão, verifique a liberação dos recursos, os limites e a condição de parada.</li>
+  </ul>
+  <div class="warning-box"><p>O uso dos comandos fora das regras acima pode resultar em nota zero na questão, conforme as instruções da avaliação.</p></div>
+</section>
+
+<section class="next-slide">
+  <div class="logo-container"><img src="../assets/ufla-logo.webp" alt="Universidade Federal de Lavras"></div>
+  <h2>✅ Revise antes de enviar</h2>
+  <ul class="step-list">
+    <li>A solução está completa, legível e segue as restrições?</li>
+    <li>Entrada, processamento e formato da saída correspondem ao enunciado?</li>
+    <li>Copie e cole o programa completo no campo de resposta do DREDD.</li>
+  </ul>
+  <div class="success-box"><p>A correção é manual: serão avaliados o resultado, a lógica e a implementação. O descumprimento das regras da prova pode resultar em nota zero conforme a Resolução CEPE nº 98/2026.</p></div>
+  <h1>Boa prova!</h1>
+</section>
+
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.js"></script>
+<script>
+Reveal.initialize({
+  hash: true,
+  slideNumber: true,
+  transition: 'slide',
+  controls: true,
+  progress: true,
+  width: 1024,
+  height: 768,
+  margin: 0.1,
+  minScale: 0.2,
+  maxScale: 1.0,
+  center: false
+});
+</script>
+</body>
+</html>
